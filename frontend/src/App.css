@@ -1,0 +1,260 @@
+/* 1. Import a modern font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* 2. Define Color Palette & Variables */
+:root {
+  --primary: #ff5252;   /* Pokemon Red */
+  --secondary: #3b4cca; /* Pokemon Blue */
+  --accent: #ffcb05;    /* Pokemon Yellow */
+  --bg-light: #f4f7f6;
+  --text-dark: #333;
+  --card-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* 3. Global Styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-light);
+  /* Subtle background pattern */
+  background-image: radial-gradient(#e0eafc 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  align-items: center; /* Vertically center the app on screen */
+  justify-content: center;
+}
+
+.pokedex-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  text-align: center; /* Centers text globally */
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: var(--secondary);
+  text-shadow: 3px 3px 0 var(--accent);
+  margin-bottom: 20px;
+}
+
+/* 4. Centered Search Bar */
+.search-box {
+  display: flex;
+  justify-content: center; /* Aligns input and button to center */
+  align-items: center;
+  background: white;
+  border-radius: 50px;
+  padding: 5px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  margin: 0 auto 30px auto; /* Centers the box itself */
+  width: 100%;
+}
+
+input {
+  flex-grow: 1;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  text-align: left; /* Input text stays left for readability */
+}
+
+button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+  font-family: inherit;
+  white-space: nowrap; /* Prevents button text wrapping */
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Loader & Error - Centered */
+.loader, .error {
+  margin: 20px auto;
+  font-weight: bold;
+  text-align: center;
+}
+.error { color: var(--primary); background: #ffecec; padding: 10px; border-radius: 10px; display: inline-block;}
+
+/* 5. The Main Pokémon Card - Centered Content */
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 35px;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  opacity: 0;
+  transform: scale(0.8);
+  text-align: center; /* Forces all internal content to center */
+}
+
+@keyframes popIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50px; left: 50%; 
+  transform: translateX(-50%); /* Centers the decoration circle */
+  width: 200px; height: 200px;
+  background: rgba(255, 203, 5, 0.15);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.card h2 {
+  margin-top: 10px;
+  font-size: 2.2rem;
+  color: var(--text-dark);
+  letter-spacing: 1px;
+  position: relative; z-index: 1;
+}
+
+.card img {
+  width: 220px; height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+  transition: transform 0.3s ease;
+  position: relative; z-index: 1;
+  margin: 0 auto; /* Centers the image */
+  display: block;
+}
+
+.card img:hover { transform: scale(1.08); }
+
+/* 6. Features & Attributes - Centered */
+.types {
+  display: flex; 
+  gap: 10px; 
+  justify-content: center; /* Centers the type badges */
+  margin: 20px 0;
+  position: relative; z-index: 1;
+}
+
+.type-badge {
+  padding: 8px 20px;
+  border-radius: 30px;
+  color: white;
+  font-weight: 700;
+  text-transform: capitalize;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* Type Colors */
+.normal { background-color: #A8A878; }
+.fire { background-color: #F08030; }
+.water { background-color: #6890F0; }
+.grass { background-color: #78C850; }
+.electric { background-color: #F8D030; color: #333; }
+.ice { background-color: #98D8D8; color: #333; }
+.fighting { background-color: #C03028; }
+.poison { background-color: #A040A0; }
+.ground { background-color: #E0C068; }
+.flying { background-color: #A890F0; }
+.psychic { background-color: #F85888; }
+.bug { background-color: #A8B820; }
+.rock { background-color: #B8A038; }
+.ghost { background-color: #705898; }
+.dragon { background-color: #7038F8; }
+.steel { background-color: #B8B8D0; color: #333; }
+.fairy { background-color: #EE99AC; }
+
+.measurements {
+  display: flex;
+  justify-content: center; /* Centers the height/weight block */
+  gap: 30px; /* Adds space between items */
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #555;
+  position: relative; z-index: 1;
+}
+
+.abilities {
+  margin-bottom: 20px; 
+  text-transform: capitalize; 
+  position: relative; z-index: 1;
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 15px;
+}
+.abilities strong { color: var(--secondary); }
+
+/* 7. Stats Bars - Centered Layout */
+.stats-container {
+  margin-top: 20px;
+  position: relative; 
+  z-index: 1;
+}
+
+.stats-container h3 {
+  text-align: center; /* Centers the "Base Stats" title */
+  margin-bottom: 15px;
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  display: inline-block; /* Helps centering the border */
+  width: 100%;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centers the whole row */
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.stat-name {
+  width: 100px;
+  text-align: right; /* Aligns text towards the bar */
+  text-transform: capitalize;
+  font-weight: 700;
+  color: #777;
+  margin-right: 10px;
+}
+
+.progress-bar-bg {
+  width: 180px; /* Fixed width for better centering */
+  background-color: #eef1f5;
+  height: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-val {
+  width: 40px;
+  text-align: left; /* Aligns number away from bar */
+  font-weight: 800;
+  color: #333;
+  margin-left: 10px;
+}
